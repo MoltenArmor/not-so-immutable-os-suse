@@ -1,0 +1,6 @@
+mkosi.local*
+.mkosi-private/
+mkosi.cache/
+mkosi.output/
+mkosi.version
+__pycache__/

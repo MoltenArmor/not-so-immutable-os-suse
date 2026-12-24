@@ -1,0 +1,48 @@
+#!/bin/sh
+set -eu
+
+# Intermediate dependency trees (.dep-*) clear ImageId= so they don't emit
+# stray extension-release.* files into downstream extensions.
+if [ -z "${IMAGE_ID:-}" ]; then
+    exit 0
+fi
+
+EXT_IMAGE_ID="${IMAGE_ID}"
+EXT_IMAGE_VERSION="${IMAGE_VERSION:-}"
+
+if [ -f /usr/lib/os-release ]; then
+    # shellcheck disable=SC1091
+    . /usr/lib/os-release
+fi
+ID="${ID:-_any}"
+
+write_extension_release() {
+    prefix="$1"
+    target="$2"
+    scope="$3"
+    level="$4"
+
+    mkdir -p "$(dirname "${target}")"
+
+    tr -s '\n' > "${target}" << EOF
+ID=${ID}
+${level:+${prefix}_LEVEL=${level}}
+${VERSION_ID:+VERSION_ID=${VERSION_ID}}
+${prefix}_ID=${EXT_IMAGE_ID}
+${EXT_IMAGE_VERSION:+${prefix}_VERSION_ID=${EXT_IMAGE_VERSION}}
+${prefix}_SCOPE=${scope}
+ARCHITECTURE=${ARCHITECTURE}
+EOF
+}
+
+write_extension_release \
+    SYSEXT \
+    "/usr/lib/extension-release.d/extension-release.${EXT_IMAGE_ID}" \
+    "${SYSEXT_SCOPE:-initrd system portable}" \
+    "${SYSEXT_LEVEL:-}"
+
+write_extension_release \
+    CONFEXT \
+    "/etc/extension-release.d/extension-release.${EXT_IMAGE_ID}" \
+    "${CONFEXT_SCOPE:-initrd system portable}" \
+    "${CONFEXT_LEVEL:-}"

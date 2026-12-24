@@ -1,0 +1,2 @@
+enable sysroot-etc.mount
+enable systemd-confext-sysroot-firstboot.service

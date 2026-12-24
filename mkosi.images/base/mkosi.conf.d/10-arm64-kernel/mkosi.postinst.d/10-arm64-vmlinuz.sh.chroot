@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+# openSUSE aarch64 ships /usr/lib/modules/<kver>/Image alongside vmlinux.xz,
+# while mkosi only globs vmlinuz* and vmlinux*. Symlink Image to vmlinuz so
+# mkosi embeds the EFI-bootable kernel instead of vmlinux.xz.
+for kdir in /usr/lib/modules/*; do
+    if [ -f "${kdir}/Image" ] && [ ! -e "${kdir}/vmlinuz" ]; then
+        ln -sf Image "${kdir}/vmlinuz"
+    fi
+done

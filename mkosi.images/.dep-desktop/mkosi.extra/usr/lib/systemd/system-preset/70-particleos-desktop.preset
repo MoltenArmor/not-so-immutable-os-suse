@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
+# Enable NetworkManager for desktop environments.
+enable NetworkManager.service
+enable NetworkManager-wait-online.service
+
+# Enable Power Profiles.
+enable power-profiles-daemon.service

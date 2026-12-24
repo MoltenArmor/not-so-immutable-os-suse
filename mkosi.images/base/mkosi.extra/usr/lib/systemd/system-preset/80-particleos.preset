@@ -1,0 +1,23 @@
+# Make sure we have networking available.
+enable systemd-networkd.socket
+enable systemd-networkd.service
+enable systemd-networkd-wait-online.service
+enable systemd-resolved.service
+
+# These are not enabled by default in the default systemd preset.
+enable systemd-timesyncd.service
+enable systemd-homed-firstboot.service
+
+# Disable initrd NetworkManager units
+disable NetworkManager*initrd*
+
+# Use iwd instead of wpasupplicant
+disable wpa_supplicant*
+
+enable systemd-confext-firstboot-lock.service
+
+disable systemd-imdsd.socket
+
+# Use kmscon
+enable kmsconvt@.service
+disable getty@.service
