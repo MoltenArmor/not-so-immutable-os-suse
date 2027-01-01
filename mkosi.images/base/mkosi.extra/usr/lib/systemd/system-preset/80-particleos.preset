@@ -15,6 +15,7 @@ disable NetworkManager*initrd*
 disable wpa_supplicant*
 
 enable systemd-confext-firstboot-lock.service
+enable container-factory-etc.service
 
 disable systemd-imdsd.socket
 
