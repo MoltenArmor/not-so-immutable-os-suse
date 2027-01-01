@@ -6,6 +6,7 @@
     "disposition": "regular",
     "enforcePasswordPolicy": false,
     "memberOf": [
+        "wheel",
         "sudo",
         "systemd-journal",
         "adm"

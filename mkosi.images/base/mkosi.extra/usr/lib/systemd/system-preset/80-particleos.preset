@@ -21,3 +21,13 @@ disable systemd-imdsd.socket
 # Use kmscon
 enable kmsconvt@.service
 disable getty@.service
+
+# account-utils Varlink services (NoNewPrivs replacement for setuid shadow-pw-mgmt)
+enable newidmapd.socket
+enable pwaccessd.socket
+enable pwupdd.socket
+
+# Y2038-safe login accounting (wtmpdb)
+enable wtmpdbd.socket
+enable wtmpdb-update-boot.service
+enable wtmpdb-rotate.timer
